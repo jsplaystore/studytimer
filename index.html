@@ -60,11 +60,24 @@
 
 </head>
 
-<body class="flex items-center justify-center p-8">
-    <div class ="glass-card p-8 text-center">
-        <h1 class="text-xl font-bold">Head & Styles Working</h1>
-        <p class="text-sm text-slate-500 mt-1"> Gradient background, Tailwind, and glass card loaded.</p>
+<body class="p-4 md:p-8 flex flex-col items-center justify-center relative">
+    
+    
+
+    <div id="toast" class="fixed top-5 lef-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl">
+        <div class="w-9 h-9 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-500 text-lg">
+        </div>
+        <div>
+            <div class="text-sm font-semibold text-slate-900" id="toast-title">Task Completed!</div>
+            <div class="text-xs text-slate-600 font-medium" id="toast-subtitle">+50 Focus XP * 3-Day Streak</div>
+        </div>
+        <button onclick="hideToast()" class="ml-3 text-xs text-slate-400 hover:text-slate-600 flex flex-col items-end">
+        <span class="text-sm leading-none">X</span>
+        <span class="text-[10px] my-0.5">Just now</span>
+        </button>
     </div>
 
+    <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12">
+        
 </body>
 </html>
