@@ -79,5 +79,18 @@
 
     <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12">
         
+        <section class="lg:col-span-4 glass-card p-6 flex flex col justify-between">
+            <div>
+                <h2 class="text-center text-xs font-semibold tracking-widest text-slate-500 uppercase mb-4"> Focus Session</h2>
+
+                <div class="bg-slate-200/70 p-1 rounded-full grid grid-cols-3 text-xs font-medium mb-6">
+                    <button onclick="setMode('focus',25)" id="tab-focus" class="py-1.5 rounded-full bg-white text-slate-900 shadow-sm transition">Focus</button>
+                    <button onclick="setMode('short', 5)" id="tab-short" class="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Short Break</button>
+                    <button onclick="setMode('long',15)" id="tab-long" clas="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Long Break</button>
+                </div>
+
+                
+            </div>
+        </section>
 </body>
 </html>
