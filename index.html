@@ -89,8 +89,80 @@
                     <button onclick="setMode('long',15)" id="tab-long" clas="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Long Break</button>
                 </div>
 
-                
+                <div class="relative w-64 h-64 mx-auto flex items-center justify-center my-2">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 260 260">
+                        <defs>
+                            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff9a44"/>
+                                <stop offset="100%" stop-color="#ff4b2b" />
+                            </linearGradient>
+                        </defs>
+                        <g id="dial-ticks" stroke="94a3b8" stroke-width="1.5" stroke-linecap="round"></g>
+                        <circle cx="130" cy="130" r="92" fill="none" stroke="#fed7aa" stroke-opacity="0.45" stroke-width="14" />
+                        <circle id="progress-ring" cx="130" cy="130" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="14"
+                            stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0" class="transition-all duration-500" />
+                    </svg>
+
+                    <div class="abslute inset-0 flex flex-col items-centers justify-center text-center">
+                        <div class="px-2.5 py-0.5 rouned-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-1.5">
+                            Session 1 of 4!
+                        </div>
+                        <div class="flex gap-1.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                            <span class="w-2 h-2 rounded-full border border-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full border border-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full border border-slate-300"></span>
+                    </div>
+                    <div id="timer-display" class="text-5xl font-bold tracking-tight text-slate-900 tabular-nums">25:00</div>
+                    <div class="text-xs text-slate-400 font-medium mt-1">min(s) remaining</div>
             </div>
-        </section>
+        </div>
+    </div>
+    
+    <div class="space-y-3 mt-4">
+        <div class="flex justify-center">
+            <select class="btn-glass text-xs font-medium text-slate-700 px-3.5 py-1.5 rounded-full outline-none cursor-pointer">
+                <option>Rain Sounds</option>
+                <option>Forest Wind</option>
+                <option>Cafe Ambiance</option>
+                <option>Silence</option>
+            </select>
+    </div>
+
+    <div class="btn-glass rounded-2xl p-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-900 via-purple-900 to-orange-500 flex items-center justify-center text-white text-xs font-bold shadow">
+
+            </div>
+
+            <div>
+                <div class="text-xs font-semibold text-slate-800">Lo-Fi Study Beats</div>
+                <div class="text-[11px] text-slate-400">2:14</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-0.5 h-2 b-orange-400 rounded-full"></span>
+            <span class="w-0.5 h-4 bg-orange-500 rounded-full"></span>
+            <span class="w-0.5 h-3 bg-orange-400 rounded-full"></span>
+            <span class="w-0.5 h-4 bg-orange-500 rounded-full"></span>
+            <span class="w-0.5 h-1.5 bg-slate-300 rounded-full"></span>
+        </div>
+        <button onclick="toggleMusic(this)" class="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-700 text-xs font-bold">
+        </button>
+    </div>
+</div>
+
+<div class="grid grid-cols-2 gap-3 pt-1">
+    <button id="start-pause-btn" onclick="toggleTimer()" class="btn-orange text-white font-semibold py-3 rounded-full text-sm transition">
+        Start
+    </button>
+    <button onclick="resetTimer()" class="btn-glass text-slate-800 font-semibold py-3 rounded-full text-sm hover:bg-white transition">
+        Reset
+    </button>
+</div>
+</div>
+</section>
+
+
 </body>
 </html>
