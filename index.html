@@ -167,7 +167,7 @@
         <div>
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 text-sm">✅(emoji test)</div>
+            <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 text-sm">✅</div>
             <div>
                 <h2 class="text-sm font-bold">DAILY TASKS</h2>
                 <p id="task-counter" class="text-xs text-slate-400">3 of 5 completed</p>
@@ -187,5 +187,45 @@
 </section>
 </div>
 </main>
+<script>
+    const $ = id => document.getElementById(id);
+    let total= 25*60, remaining = total, endAt = 0, timer=null;
+
+    function updateTimer() {
+        const mins = String(Math.floor(remaining / 60)).padStart(2,'0');
+        const secs = String(remaining % 60).padStart(2,'0');
+        $('timer-display').textContent = '${mins}:${secs}';
+        $('progress-ring').style.strokeDashoffset = 578 * (1 - remaining / total);
+
+    }
+
+    function stopTimer() {
+        clearInterval(timer);
+        timer = null;
+        $('start-pause-btn').textContent = 'Start';
+
+    }
+
+    function tick() {
+        remaining = Math.max(0,Math.ceil((endAt - Date.now()) / 1000));
+        updateTimer();
+        if (remaining === 0) stopTimer();
+    }
+
+    function toggleTimer() {
+        if (timer) { tick(); stopTimer(); return; }
+        if (remaining === 0 ) remaining = total;
+        endAt = Date.now() + remaining * 1000
+        timer = setInterval(tick,250);
+        $('start-pause-btn').textContent = 'Pause';
+        
+    }
+
+    
+</script>
+
+
+
+
 </body>
 </html>
