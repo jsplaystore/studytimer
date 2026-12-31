@@ -4,13 +4,13 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Study Timer and Dashboard</title>
-    <script src="https://tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
             background: radial-gradient(circle at top left, #f5f7fa 0%, #e4e8f0 100%);
             color: #1d1d1f;
-            min-height: 100v;
+            min-height: 100vh;
 
         }
 
@@ -20,7 +20,7 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255,255,255,0.9);
-            box-shadow: 0 12 px 32px -8px rgba(15,23,42,0.08), 0 2px 6px rgba(15, 23,42, 0.04);
+            box-shadow: 0 12px 32px -8px rgba(15,23,42,0.08), 0 2px 6px rgba(15, 23,42, 0.04);
             border-radius: 26px;
         }
 
@@ -41,7 +41,7 @@
 
         .btn-glass {
             background: rgba(241,245,249,0.85);
-            border: 1px solid rgba (255,255,255,0.95);
+            border: 1px solid rgba(255,255,255,0.95);
             box-shadow: 0 4px 12px rgba(15,23,42, 0.05);
 
         }
@@ -54,7 +54,7 @@
 
         @keyframes slideDown {
             from { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
-            to { opacity: 1; transform: translate (-50%, 0) scale (1); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
     </style>
 
@@ -64,7 +64,7 @@
     
     
 
-    <div id="toast" class="fixed top-5 lef-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl">
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl">
         <div class="w-9 h-9 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-500 text-lg">
         </div>
         <div>
@@ -79,14 +79,14 @@
 
     <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12">
         
-        <section class="lg:col-span-4 glass-card p-6 flex flex col justify-between">
+        <section class="lg:col-span-4 glass-card p-6 flex flex-col justify-between">
             <div>
                 <h2 class="text-center text-xs font-semibold tracking-widest text-slate-500 uppercase mb-4"> Focus Session</h2>
 
                 <div class="bg-slate-200/70 p-1 rounded-full grid grid-cols-3 text-xs font-medium mb-6">
                     <button onclick="setMode('focus',25)" id="tab-focus" class="py-1.5 rounded-full bg-white text-slate-900 shadow-sm transition">Focus</button>
                     <button onclick="setMode('short', 5)" id="tab-short" class="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Short Break</button>
-                    <button onclick="setMode('long',15)" id="tab-long" clas="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Long Break</button>
+                    <button onclick="setMode('long',15)" id="tab-long" class="py-1.5 rounded-full text-slate-500 hover:text-slate-800 transition">Long Break</button>
                 </div>
 
                 <div class="relative w-64 h-64 mx-auto flex items-center justify-center my-2">
@@ -97,14 +97,14 @@
                                 <stop offset="100%" stop-color="#ff4b2b" />
                             </linearGradient>
                         </defs>
-                        <g id="dial-ticks" stroke="94a3b8" stroke-width="1.5" stroke-linecap="round"></g>
+                        <g id="dial-ticks" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"></g>
                         <circle cx="130" cy="130" r="92" fill="none" stroke="#fed7aa" stroke-opacity="0.45" stroke-width="14" />
                         <circle id="progress-ring" cx="130" cy="130" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="14"
                             stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0" class="transition-all duration-500" />
                     </svg>
 
-                    <div class="abslute inset-0 flex flex-col items-centers justify-center text-center">
-                        <div class="px-2.5 py-0.5 rouned-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-1.5">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <div class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-1.5">
                             Session 1 of 4!
                         </div>
                         <div class="flex gap-1.5 mb-2">
@@ -141,17 +141,15 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <span class="w-0.5 h-2 b-orange-400 rounded-full"></span>
+            <span class="w-0.5 h-2 bg-orange-400 rounded-full"></span>
             <span class="w-0.5 h-4 bg-orange-500 rounded-full"></span>
             <span class="w-0.5 h-3 bg-orange-400 rounded-full"></span>
             <span class="w-0.5 h-4 bg-orange-500 rounded-full"></span>
             <span class="w-0.5 h-1.5 bg-slate-300 rounded-full"></span>
-        </div>
         <button onclick="toggleMusic(this)" class="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-slate-700 text-xs font-bold">
         </button>
     </div>
 </div>
-
 <div class="grid grid-cols-2 gap-3 pt-1">
     <button id="start-pause-btn" onclick="toggleTimer()" class="btn-orange text-white font-semibold py-3 rounded-full text-sm transition">
         Start
@@ -165,25 +163,29 @@
 
 <div class="lg:col-span-4 flex flex-col gap-6">
 
-    <section class="glass-card p-6 flex-1 flex flex-cl justify-between">
+    <section class="glass-card p-6 flex-1 flex flex-col justify-between">
         <div>
-            <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-60 text-sm">✅(emoji test)</div>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 text-sm">✅(emoji test)</div>
             <div>
                 <h2 class="text-sm font-bold">DAILY TASKS</h2>
                 <p id="task-counter" class="text-xs text-slate-400">3 of 5 completed</p>
-
             </div>
         </div>
 
         <div class="flex items-center gap-1.5">
-            <span class="px2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[11px] font-semibold text-slate-700">
+            <span class="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[11px] font-semibold text-slate-700">
                 Level 4 * <span id="xp-value">450</span>/500 XP
             </span>
-            <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font semi-bold text-orange-600">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-semibold text-orange-600">
                 3-Day Streak
             </span>
         </div>
     </div>
-
+</div>
+</section>
+</div>
+</main>
 </body>
 </html>
