@@ -194,7 +194,7 @@
     function updateTimer() {
         const mins = String(Math.floor(remaining / 60)).padStart(2,'0');
         const secs = String(remaining % 60).padStart(2,'0');
-        $('timer-display').textContent = '${mins}:${secs}';
+        $('timer-display').textContent = `${mins}:${secs}`;
         $('progress-ring').style.strokeDashoffset = 578 * (1 - remaining / total);
 
     }
@@ -235,7 +235,7 @@
 
         total = minutes * 60;
         resetTimer();
-    }
+    } 
 
 </script>
 
