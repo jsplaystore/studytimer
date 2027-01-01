@@ -220,8 +220,23 @@
         $('start-pause-btn').textContent = 'Pause';
         
     }
-
     
+    function resetTimer() {
+        stopTimer();
+        remaining = total;
+        updateTimer();
+    }
+
+    function setMode(mode,minutes) {
+        ['focus', 'short', 'long'].forEach(m=> {
+            $(`tab-${m}`).classList.toggle('bg-white', m === mode);
+            $(`tab-${m}`).classList.toggle('shadow-sm', m === mode);
+        });
+
+        total = minutes * 60;
+        resetTimer();
+    }
+
 </script>
 
 
