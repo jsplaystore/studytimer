@@ -183,6 +183,13 @@
             </span>
         </div>
     </div>
+    <ul id="task-list" class="space-y-3 text-sm">
+        <li><label class="flex gap3"><input type="checkbox" checked>Sample Task 1</label></li>
+        <li><label class="flex gap-3"><input type="checkbox" checked>Sample Task 2</label></li>
+        <li><label class="flex gap-3"><input type="checkbox" checked>Sample Task 3</label></li>
+        <li><label class="flex gap-3"><input type="checkbox">Sample Task Four</label></li>
+        <li><label class="flex gap-3"><input type="checkbox">Sample Task Five</label></li>
+    </ul>
 </div>
 </section>
 </div>
@@ -249,7 +256,13 @@
         line.setAttribute('y2', 130 + 122 * Math.sin(angle));
         $('dial-ticks').appendChild(line);
     }
-    
+
+    $('task-list').addEventListener('change', () => {
+        const boxes = [...doument.querySelectorAll('#task-list input')];
+        const done = boxes.filter(box => box.checked).length;
+        $('task-counter').textContent = `${done} of ${boxes.length} completed`;
+        $('xp-value').textContent = Math.min(500, 300 + done * 50);
+    });
 </script>
 
 
