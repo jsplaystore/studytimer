@@ -231,12 +231,25 @@
         ['focus', 'short', 'long'].forEach(m=> {
             $(`tab-${m}`).classList.toggle('bg-white', m === mode);
             $(`tab-${m}`).classList.toggle('shadow-sm', m === mode);
+            $(`tab-${m}`).classList.toggle('text-slte-900', m===mode);
+            $(`tab-${m}`).classList.toggle('text-slate-500', m !== mode);
         });
 
         total = minutes * 60;
         resetTimer();
     } 
 
+    for (let i=0; i<60; i++){
+        const angle = i * 6 * Math.PI / 180;
+        const inner = i % 5 === 0 ? 112 : 115;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', 130 + inner * Math.cos(angle));
+        line.setAttribute('y1', 130 + inner * Math.sin(angle));
+        line.setAttribute('x2', 130 + 122 * Math.cos(angle));
+        line.setAttribute('y2', 130 + 122 * Math.sin(angle));
+        $('dial-ticks').appendChild(line);
+    }
+    
 </script>
 
 
