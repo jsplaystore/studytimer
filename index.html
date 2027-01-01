@@ -190,6 +190,11 @@
         <li><label class="flex gap-3"><input type="checkbox">Sample Task Four</label></li>
         <li><label class="flex gap-3"><input type="checkbox">Sample Task Five</label></li>
     </ul>
+
+    <div class="flex gap-2 mt-4">
+        <input id="new-task" placegolder="Add a task" class="flex-1 min-w-0 rounded-full border border-slate-200 px-3 py-1.5 text-sm">
+        <button onclick="addTask()" class="btn-orange text-white text-xs font-semibold px-4 rounded-full">Add</button>
+    </div>
 </div>
 </section>
 </div>
@@ -263,6 +268,65 @@
         $('task-counter').textContent = `${done} of ${boxes.length} completed`;
         $('xp-value').textContent = Math.min(500, 300 + done * 50);
     });
+
+    function addEditButton(li) {
+        const edit = document.createElement('button');
+        edit.textContent = 'Edit';
+        edit.className = 'ml-auto text-xs text-slate-400 hover:text-slate-700';
+
+        const remove = document.createElement('button');
+        remove.textContent = 'Delete';
+        remove.className = 'text-xs text-red-400 hover:text-red-600';
+
+        edit.onclick = () => {
+            const text = li.querySelector('label').lastChild;
+            let input = li.querySelector('.edit-box');
+
+            if (!input) {               //edit start statment
+                input = document.createElement('input');
+                input.className = 'edit-box flex-1 min-w-0 border border-slate-300 rounded px-2';
+                input.value = input.placeholder = text.textContent.trim();
+                input.onkeydown = e => { if (e.key === 'Enter ') edit.click(); };
+                text.textContent = '';
+                li.insertBefore(input, edit);
+                input.focus();
+                edit.textContent = 'Save';
+            } else {                //save mech
+                text.textContent = ' ' + (input.value.trim() || input.placeholder);
+                input.remove();
+                edit.textContent = 'Edit';
+            }
+        };
+
+        remove.onclick = () => {
+            li.remove();
+            $('task-list').dispatchEvent(new Event('change'));     //counter updater
+        };
+
+        li.classList.add('flex', 'gap-3');
+        li.append(edit, remove);
+    }
+
+    function addTask() {
+        const text = $('new-task').value.trim();
+        if (!text) return;
+
+        const li = document.createElement('li');
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        label.className = 'flex gap-3';
+        label.append(box, ' ' + text);
+        li.appendChild(label);
+
+        addEditButton(li);
+        $('task-list').appendChild(li);
+        $('new-task').value = '';
+        $('task-list').dispatchEvent(new Event('change')); //counter updater...
+    }
+
+    document.querySelectorAll('#task-list li').forEach(addEditButton);
+
 </script>
 
 
