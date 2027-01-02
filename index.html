@@ -56,6 +56,37 @@
             from { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
             to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
+
+        #task-list input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+
+        }
+
+        #task-list input[type="checkbox"]:checked {
+            background: linear-gradient(135deg, #ff7b39, #ff4d24);
+            border-color:transparent;
+        }
+
+        #task-list input[type="checkbox"]:checked::after{
+            content: "✓";
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        #task-list label:has(input:checked) {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
     </style>
 
 </head>
@@ -64,7 +95,7 @@
     
     
 
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl">
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl">
         <div class="w-9 h-9 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-500 text-lg">
         </div>
         <div>
@@ -184,7 +215,7 @@
         </div>
     </div>
     <ul id="task-list" class="space-y-3 text-sm">
-        <li><label class="flex gap3"><input type="checkbox" checked>Sample Task 1</label></li>
+        <li><label class="flex gap-3"><input type="checkbox" checked> Sample Task 1</label></li>
         <li><label class="flex gap-3"><input type="checkbox" checked>Sample Task 2</label></li>
         <li><label class="flex gap-3"><input type="checkbox" checked>Sample Task 3</label></li>
         <li><label class="flex gap-3"><input type="checkbox">Sample Task Four</label></li>
@@ -192,7 +223,7 @@
     </ul>
 
     <div class="flex gap-2 mt-4">
-        <input id="new-task" placegolder="Add a task" class="flex-1 min-w-0 rounded-full border border-slate-200 px-3 py-1.5 text-sm">
+        <input id="new-task" placeholder="Add a task" class="flex-1 min-w-0 rounded-full border border-slate-200 px-3 py-1.5 text-sm">
         <button onclick="addTask()" class="btn-orange text-white text-xs font-semibold px-4 rounded-full">Add</button>
     </div>
 </div>
@@ -243,7 +274,7 @@
         ['focus', 'short', 'long'].forEach(m=> {
             $(`tab-${m}`).classList.toggle('bg-white', m === mode);
             $(`tab-${m}`).classList.toggle('shadow-sm', m === mode);
-            $(`tab-${m}`).classList.toggle('text-slte-900', m===mode);
+            $(`tab-${m}`).classList.toggle('text-slate-900', m===mode);
             $(`tab-${m}`).classList.toggle('text-slate-500', m !== mode);
         });
 
@@ -263,7 +294,7 @@
     }
 
     $('task-list').addEventListener('change', () => {
-        const boxes = [...doument.querySelectorAll('#task-list input')];
+        const boxes = [...document.querySelectorAll('#task-list input')];
         const done = boxes.filter(box => box.checked).length;
         $('task-counter').textContent = `${done} of ${boxes.length} completed`;
         $('xp-value').textContent = Math.min(500, 300 + done * 50);
@@ -286,7 +317,7 @@
                 input = document.createElement('input');
                 input.className = 'edit-box flex-1 min-w-0 border border-slate-300 rounded px-2';
                 input.value = input.placeholder = text.textContent.trim();
-                input.onkeydown = e => { if (e.key === 'Enter ') edit.click(); };
+                input.onkeydown = e => { if (e.key === 'Enter') edit.click(); };
                 text.textContent = '';
                 li.insertBefore(input, edit);
                 input.focus();
@@ -327,6 +358,52 @@
 
     document.querySelectorAll('#task-list li').forEach(addEditButton);
 
+
+    let toastTimer;
+
+    function showToast(title, subtitle) {
+        $('toast-title').textContent = title;
+        $('toast-subtitle').textContent = subtitle;
+        $('toast').classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 3000);
+    }
+    
+    function hideToast() {
+        $('toast').classList.add('hidden');
+    }
+    
+    $('task-list').addEventListener('change', e => {
+        if (e.target.checked) showToast ('Task Completed!', '+50 XP');
+    })
+    
+    function saveTasks() {
+        const tasks = [...document.querySelectorAll('#task-list li')].map(li => {
+            const editing = li.querySelector('.edit-box');
+            return {
+                text: editing ? editing.placeholder : li.querySelector('label').textContent.trim(),
+                done: li.querySelector('input[type="checkbox"]').checked
+            };
+        });
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+        const saved = JSON.parse(localStorage.getItem('tasks'));
+        if (!saved) return;                 //on the first visit the sample tasks are kept
+
+        $('task-list').innerHTML = '';
+        saved.forEach(task => {
+            $('new-task').value = task.text;
+            addTask();
+            $('task-list').lastElementChild.querySelector('input').checked = task.done;
+        });
+        $('task-list').dispatchEvent(new Event('change'));         // updates XP and task counter
+    }
+
+    loadTasks();
+    $('task-list').addEventListener('change', saveTasks); // tick, delete, add
+    $('task-list').addEventListener('click', saveTasks); //edit
 </script>
 
 
