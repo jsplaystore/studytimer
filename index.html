@@ -135,10 +135,11 @@
                     </svg>
 
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <div class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-1.5">
+                        
+                        <div id="session-label" class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-medium text-slate-600 mb-1.5">
                             Session 1 of 4!
                         </div>
-                        <div class="flex gap-1.5 mb-2">
+                        <div id="session-dots" class="flex gap-1.5 mb-2">
                             <span class="w-2 h-2 rounded-full bg-orange-500"></span>
                             <span class="w-2 h-2 rounded-full border border-slate-300"></span>
                             <span class="w-2 h-2 rounded-full border border-slate-300"></span>
@@ -146,6 +147,7 @@
                     </div>
                     <div id="timer-display" class="text-5xl font-bold tracking-tight text-slate-900 tabular-nums">25:00</div>
                     <div class="text-xs text-slate-400 font-medium mt-1">min(s) remaining</div>
+                    <div id="focus-minutes" class="text-[11px] text-slate-400"></div>
             </div>
         </div>
     </div>
@@ -252,7 +254,24 @@
     function tick() {
         remaining = Math.max(0,Math.ceil((endAt - Date.now()) / 1000));
         updateTimer();
-        if (remaining === 0) stopTimer();
+        if (remaining > 0) return;
+        stopTimer();
+        
+        if (total === 25*60) {
+            const stats = getStats();
+            stats.sessions++;
+            stats.minutes += 25;
+            localStorage.setItem('focus', JSON.stringify(stats));
+            drawSessions();
+
+            if (stats.sessions % 4 === 0) setMode('long', 15);
+            else setMode('short', 5);
+            showToast('Focus session complete!', 'Time for a break');
+        
+        } else {                    //finished break
+            setMode('focus', 25);
+            showToast('Break over', 'Focus time?');
+        }
     }
 
     function toggleTimer() {
@@ -404,6 +423,29 @@
     loadTasks();
     $('task-list').addEventListener('change', saveTasks); // tick, delete, add
     $('task-list').addEventListener('click', saveTasks); //edit
+
+    function getStats() {
+        const today = new Date().toDateString();
+        const saved = JSON.parse(localStorage.getItem('focus'));
+        return saved && saved.date === today ? saved : { date: today, sessions: 0, minutes: 0 };
+
+    }
+
+    function drawSessions() {
+        const { sessions, minutes } = getStats();
+        const current = sessions % 4;
+        $('session-label').textContent = `Session ${current + 1} of 4`;
+        [...$('session-dots').children].forEach((dot, i) => {
+            dot.className = 'w-2 h-2 rounded-full ' + (i <= current ? 'bg-orange-500' : 'border border-slate-300');
+            
+        });
+        $('focus-minutes').textContent = `${minutes} focus min today`;
+
+    }
+
+    drawSessions();
+
+
 </script>
 
 
